@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shinjan Chatterjee — Filmmaker & Director of Photography</title>
+  <meta name="description" content="Shinjan Chatterjee is an independent filmmaker and Director of Photography crafting narrative and commercial work — brand films, short films, documentary, and campaign shoots.">
+  <meta name="theme-color" content="#283629">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shinjan Chatterjee — Filmmaker & Director of Photography">
+  <meta property="og:description" content="Independent filmmaker & DOP crafting narrative and commercial work. Explore the cinematic archive, capabilities, and booking details.">
+  <meta property="og:image" content="https://assets.mixkit.co/videos/preview/mixkit-traffic-in-the-city-at-night-4152-large.mp4">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shinjan Chatterjee — Filmmaker & Director of Photography">
+  <meta name="twitter:description" content="Independent filmmaker & DOP crafting narrative and commercial work.">
+
+  <!-- Favicon (film clapperboard, matches site iconography) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a33922' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m20.2 6 -1.2 1.9'/%3E%3Cpath d='M16 6.7 14.8 4.8'/%3E%3Cpath d='m22 12 -1.9 -1.2'/%3E%3Cpath d='M8 6.6 7.4 4.3'/%3E%3Cpath d='m2.6 10.6 1.9 -1.2'/%3E%3Cpath d='M13.5 4 12 6'/%3E%3Cpath d='M8.9 21H4a2 2 0 0 1 -2 -2v-4.5'/%3E%3Cpath d='M2.6 10.6 12 8.5l9.4 2.1'/%3E%3Cpath d='M22 12v7a2 2 0 0 1 -2 2h-7.1'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- GSAP Animation Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- Three.js for 3D Camera Simulation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Syne:wght@700;800;900&family=Caveat:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fog: '#9fb1a0',
+            fogLight: '#c9d6c7',
+            rust: '#a33922',
+            rustDark: '#6e2313',
+            rustLight: '#c44c31',
+            wheat: '#b8ac8c',
+            wheatDark: '#8a7d5e',
+            parchment: '#f5f1e8',
+            deepForest: '#283629'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Syne"', 'sans-serif'],
+            sketch: ['"Caveat"', 'cursive'],
+            mono: ['"Space Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Paper & Paint Texture Filter */
+    .brush-cutout {
+      filter: drop-shadow(0 6px 16px rgba(40, 54, 41, 0.25));
+      letter-spacing: -0.05em;
+      text-transform: lowercase;
+    }
+    
+    /* Distressed letter styling */
+    .textured-text {
+      background: linear-gradient(180deg, #ffffff 0%, #f4eee2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(2px 4px 0px rgba(78, 92, 79, 0.35));
+    }
+
+    /* Custom Cursor */
+    .cursor-dot, .cursor-circle {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease, transform 0.15s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+
+    /* Subtle film grain overlay */
+    .grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+    }
+
+    /* Slide snap transition */
+    .slide-wrapper {
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    /* Smooth hiding of scrollbars */
+    ::-webkit-scrollbar { display: none; }
+    html { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Preloader shown while fonts / Three.js / audio initialize */
+    #sitePreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #283629;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #sitePreloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-mark {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      color: #f5f1e8;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .preloader-mark .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a33922;
+      animation: preloaderPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes preloaderPulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Respect users who prefer reduced motion: calm auto-rotation & pulsing */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pulse, .animate-bounce { animation: none !important; }
+      #sitePreloader { transition: none; }
+      .preloader-mark .dot { animation: none; }
+    }
+
+    /* Viewfinder corner brackets — camera-HUD framing chrome for the whole site */
+    .viewfinder-corner {
+      position: fixed;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(255,255,255,0.35);
+      pointer-events: none;
+      z-index: 30;
+    }
+    .vf-tl { top: 18px; left: 18px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .vf-tr { top: 18px; right: 18px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .vf-bl { bottom: 18px; left: 18px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .vf-br { bottom: 18px; right: 18px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    /* Vertical keyword ticker along the hero's right edge (desktop only) */
+    .keyword-ticker {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      animation: tickerScroll 22s linear infinite;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .keyword-ticker { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-[#9fb1a0] text-stone-100 font-sans overflow-hidden select-none antialiased">
+
+  <!-- Site Preloader (fades out once fonts, 3D scene, and audio are ready) -->
+  <div id="sitePreloader" aria-hidden="true">
+    <span class="preloader-mark"><span class="dot"></span>shinjan chatterjee</span>
+  </div>
+
+  <!-- Grain & Cinema Atmosphere Overlay -->
+  <div class="fixed inset-0 pointer-events-none grain-overlay z-40"></div>
+
+  <!-- Viewfinder Corner Brackets (camera-HUD framing chrome) -->
+  <div class="viewfinder-corner vf-tl hidden sm:block"></div>
+  <div class="viewfinder-corner vf-tr hidden sm:block"></div>
+  <div class="viewfinder-corner vf-bl hidden sm:block"></div>
+  <div class="viewfinder-corner vf-br hidden sm:block"></div>
+
+  <!-- Live REC Timecode Readout -->
+  <div class="fixed top-[72px] sm:top-20 right-4 sm:right-6 z-30 hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/20 backdrop-blur-sm border border-white/10 pointer-events-none">
+    <span class="w-1.5 h-1.5 rounded-full bg-rustLight animate-pulse"></span>
+    <span class="text-[9px] font-mono tracking-widest uppercase text-stone-200/70">Rec</span>
+    <span id="recTimecode" class="text-[9px] font-mono tracking-widest text-stone-200/70">00:00:00</span>
+  </div>
+
+  <!-- Custom Fluid Follow Cursor -->
+  <div id="cursorDot" class="cursor-dot w-2 h-2 bg-white opacity-80 hidden md:block"></div>
+  <div id="cursorCircle" class="cursor-circle w-10 h-10 border border-white/40 flex items-center justify-center text-[8px] uppercase tracking-widest text-white font-bold opacity-0 md:opacity-100 hidden md:flex"></div>
+
+  <!-- BACKGROUND MUSIC AUDIO ELEMENT -->
+  <audio id="bgmAudio" loop preload="auto">
+    <source src="Sweet Child O' Mine (Instrumental) - Guns N' Roses Official Version.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- FIXED NAVIGATION HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 px-6 md:px-12 py-6 flex items-center justify-between pointer-events-auto">
+    <!-- Left Navigation & Filmmaker Identity -->
+    <div class="flex items-center gap-4 sm:gap-6">
+      <div class="flex flex-col">
+        <span class="text-xs sm:text-sm font-display font-extrabold tracking-tight text-white uppercase flex items-center gap-2">
+          Shinjan Chatterjee
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse"></span>
+        </span>
+        <span class="text-[9px] font-mono tracking-widest uppercase text-stone-200/80 -mt-0.5">Filmmaker / Director</span>
+      </div>
+
+      <!-- Navigation Items -->
+      <nav class="hidden lg:flex items-center gap-1 sm:gap-1.5 ml-4 border-l border-white/20 pl-4">
+        <button onclick="goToSlide(0)" class="nav-item px-3 py-1.5 rounded-full text-xs tracking-widest font-bold uppercase transition-all duration-300 bg-white text-stone-800 shadow-sm" data-slide="0">
+          Work
+        </button>
+        <button onclick="goToSlide(1)" class="nav-item px-3 py-1.5 rounded-full text-xs tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="1">
+          Films & Videos
+        </button>
+        <button onclick="goToSlide(2)" class="nav-item px-3 py-1.5 rounded-full text-xs tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="2">
+          About
+        </button>
+        <button onclick="goToSlide(3)" class="nav-item px-3 py-1.5 rounded-full text-xs tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="3">
+          Capabilities
+        </button>
+        <button onclick="goToSlide(4)" class="nav-item px-3 py-1.5 rounded-full text-xs tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="4">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Mobile / Tablet Menu Toggle (visible below lg breakpoint) -->
+      <button onclick="toggleMobileMenu()" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-full bg-black/25 hover:bg-black/40 border border-white/15 text-white transition-all">
+        <i data-lucide="menu" id="mobileMenuIcon" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Right Controls: Audio Ambient + Instagram Link with Text -->
+    <div class="flex items-center gap-3 sm:gap-4 text-stone-200/90">
+      <!-- BGM Song Toggle -->
+      <button id="soundToggle" onclick="toggleSound()" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 border border-white/15 text-[11px] font-mono uppercase tracking-wider backdrop-blur-sm transition-all" title="Toggle BGM">
+        <i data-lucide="volume-2" id="soundIcon" class="w-3.5 h-3.5 text-orange-300 animate-pulse"></i>
+        <span id="soundText" class="hidden sm:inline">BGM: Playing</span>
+      </button>
+
+      <!-- Instagram Profile Link with Text -->
+      <a href="https://www.instagram.com/imshinu_?stkn=MWdwbDI1ZnlzaWnicaNA==" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 border border-white/15 text-[11px] font-mono uppercase tracking-wider backdrop-blur-sm transition-all" title="Instagram Profile">
+        <i data-lucide="instagram" class="w-3.5 h-3.5 text-stone-300"></i>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MOBILE / TABLET NAVIGATION OVERLAY -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 z-[45] bg-deepForest/95 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden flex flex-col items-center justify-center gap-3">
+    <button onclick="goToSlideMobile(0)" class="mobile-nav-item px-8 py-3 rounded-full text-sm tracking-widest font-bold uppercase transition-all duration-300 bg-white text-stone-800 shadow-sm" data-slide="0">Work</button>
+    <button onclick="goToSlideMobile(1)" class="mobile-nav-item px-8 py-3 rounded-full text-sm tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="1">Films & Videos</button>
+    <button onclick="goToSlideMobile(2)" class="mobile-nav-item px-8 py-3 rounded-full text-sm tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="2">About</button>
+    <button onclick="goToSlideMobile(3)" class="mobile-nav-item px-8 py-3 rounded-full text-sm tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="3">Capabilities</button>
+    <button onclick="goToSlideMobile(4)" class="mobile-nav-item px-8 py-3 rounded-full text-sm tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10" data-slide="4">Contact</button>
+  </div>
+
+  <!-- MASTER SLIDE VIEWPORT (5 Slides total) -->
+  <div id="slideViewport" class="relative w-full h-screen overflow-hidden">
+    <div id="slideTrack" class="slide-wrapper w-full h-full">
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 1: WORK (Hero Reel & Detailed 3D Sony FX3 Camera)      -->
+      <!-- ============================================================ -->
+      <section class="slide relative w-full h-screen flex items-center justify-between px-6 sm:px-12 md:px-20 overflow-hidden">
+        
+        <!-- Interactive Three.js Detailed Sony FX3 3D Camera Canvas -->
+        <div id="threeContainer" class="absolute inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing"></div>
+
+        <!-- Left Content: Kinetic Cutout Typography -->
+        <div class="relative z-20 max-w-2xl pt-12 md:pt-0 pointer-events-none">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 backdrop-blur-md border border-white/15 mb-3 pointer-events-auto">
+            <i data-lucide="clapperboard" class="w-3.5 h-3.5 text-orange-300"></i>
+            <span class="text-[10px] font-mono tracking-widest uppercase text-stone-200">Independent Filmmaker · Narrative & Commercial</span>
+          </div>
+
+          <!-- Hand-painted distressed Title -->
+          <div class="select-none pointer-events-auto cursor-default">
+            <h1 class="brush-cutout font-black text-7xl sm:text-8xl md:text-9xl lg:text-[10.5rem] leading-[0.8] tracking-tighter text-white font-display mb-1 flex flex-col drop-shadow-md">
+              <span class="inline-block transform -rotate-1 hover:rotate-0 transition-transform duration-500 origin-left">shape</span>
+              <span class="inline-block transform rotate-1 hover:rotate-0 transition-transform duration-500 origin-left pl-4 sm:pl-8 text-stone-100">light</span>
+            </h1>
+          </div>
+
+          <!-- Filmmaker Bio Tagline -->
+          <div class="mt-6 md:mt-8 max-w-md pointer-events-auto">
+            <p class="text-stone-100/90 text-sm sm:text-base md:text-lg font-light leading-relaxed tracking-wide drop-shadow-sm">
+              sculpting shadow, texture, and silence so every frame commands the dark room.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <!-- Play Button: Redirects to Films & Videos (Slide 1) -->
+              <button onclick="goToSlide(1)" class="group px-6 py-3 rounded-full bg-white/95 hover:bg-white text-stone-900 font-bold text-xs uppercase tracking-widest shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2.5 transform hover:-translate-y-0.5">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current text-stone-900 group-hover:scale-110 transition-transform"></i>
+                <span>Play</span>
+              </button>
+            </div>
+
+            <!-- Camera Body & Optics badge -->
+            <div class="mt-6 flex items-center gap-4 text-[11px] font-mono text-stone-200/75">
+              <span>CAMERA BODY: FX3 / A6100 / 200D</span>
+              <span>•</span>
+              <span>LENSES: 50mm f/1.8 · 24-70mm f/2.8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical keyword ticker filling the right edge on wide/desktop screens -->
+        <div class="hidden xl:flex absolute right-8 top-1/2 -translate-y-1/2 z-20 h-[60vh] items-center pointer-events-none">
+          <span class="keyword-ticker font-mono text-[11px] tracking-[0.3em] uppercase text-stone-200/40 whitespace-nowrap">
+            shape · light · shadow · texture · silence · frame · shape · light · shadow · texture · silence · frame ·
+          </span>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 2: FILMS & VIDEOS (6 Work Windows with Playback)        -->
+      <!-- ============================================================ -->
+      <section class="slide relative w-full h-screen flex flex-col justify-center px-6 md:px-16 bg-gradient-to-b from-[#9fb1a0] to-[#829683] overflow-y-auto py-20">
+        <div class="max-w-7xl w-full mx-auto z-20 my-auto">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-[0.25em] text-orange-200/90 font-bold flex items-center gap-2 mb-1">
+                <span class="w-2 h-2 rounded-full bg-rust"></span> Section 02 / Featured Work
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white">Cinematic Archive</h2>
+            </div>
+            <p class="text-xs text-stone-200 max-w-xs mt-2 sm:mt-0 font-light">
+              Hover for thumbnail preview playback. Click any work window to open full video player.
+            </p>
+          </div>
+
+          <!-- 6 Work Windows Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            
+            <!-- Work 1 -->
+            <div onclick="openVideoModal('The Leviathan\'s Wake', 'Sony FX3 • 24-70mm f/2.8', 'https://assets.mixkit.co/videos/preview/mixkit-sea-waves-in-the-sunset-4163-large.mp4')" class="group relative bg-black/40 rounded-2xl overflow-hidden border border-white/15 cursor-pointer shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange-300/50">
+              <div class="h-36 sm:h-40 relative overflow-hidden bg-black flex items-center justify-center">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-sea-waves-in-the-sunset-4163-large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="play" class="w-4 h-4 fill-current text-white ml-0.5"></i>
+                  </div>
+                </div>
+                <span class="absolute top-2.5 left-2.5 text-[9px] font-mono uppercase bg-black/60 px-2 py-0.5 rounded text-orange-300">Work 01</span>
+              </div>
+              <div class="p-4">
+                <h4 class="text-sm font-bold text-white font-display">The Leviathan's Wake</h4>
+                <p class="text-[11px] text-stone-300/80 mt-1 line-clamp-1">Nautical psychological narrative study</p>
+              </div>
+            </div>
+
+            <!-- Work 2 -->
+            <div onclick="openVideoModal('Old Growth Lore', 'Sony Alpha 6100 • 50mm f/1.8', 'https://assets.mixkit.co/videos/preview/mixkit-tree-branches-in-the-breeze-1186-large.mp4')" class="group relative bg-black/40 rounded-2xl overflow-hidden border border-white/15 cursor-pointer shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange-300/50">
+              <div class="h-36 sm:h-40 relative overflow-hidden bg-black flex items-center justify-center">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-tree-branches-in-the-breeze-1186-large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="play" class="w-4 h-4 fill-current text-white ml-0.5"></i>
+                  </div>
+                </div>
+                <span class="absolute top-2.5 left-2.5 text-[9px] font-mono uppercase bg-black/60 px-2 py-0.5 rounded text-emerald-300">Work 02</span>
+              </div>
+              <div class="p-4">
+                <h4 class="text-sm font-bold text-white font-display">Old Growth Lore</h4>
+                <p class="text-[11px] text-stone-300/80 mt-1 line-clamp-1">Environmental canopy meditation</p>
+              </div>
+            </div>
+
+            <!-- Work 3 -->
+            <div onclick="openVideoModal('Obsidian Flame', 'Canon EOS 200D • 50mm f/1.8', 'https://assets.mixkit.co/videos/preview/mixkit-fire-flames-in-the-dark-background-4318-large.mp4')" class="group relative bg-black/40 rounded-2xl overflow-hidden border border-white/15 cursor-pointer shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange-300/50">
+              <div class="h-36 sm:h-40 relative overflow-hidden bg-black flex items-center justify-center">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-fire-flames-in-the-dark-background-4318-large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="play" class="w-4 h-4 fill-current text-white ml-0.5"></i>
+                  </div>
+                </div>
+                <span class="absolute top-2.5 left-2.5 text-[9px] font-mono uppercase bg-black/60 px-2 py-0.5 rounded text-amber-300">Work 03</span>
+              </div>
+              <div class="p-4">
+                <h4 class="text-sm font-bold text-white font-display">Obsidian Flame</h4>
+                <p class="text-[11px] text-stone-300/80 mt-1 line-clamp-1">Commercial macro chemistry</p>
+              </div>
+            </div>
+
+            <!-- Work 4 -->
+            <div onclick="openVideoModal('Neon Nocturne', 'Sony FX3 • Cinematic Night Package', 'https://assets.mixkit.co/videos/preview/mixkit-traffic-in-the-city-at-night-4152-large.mp4')" class="group relative bg-black/40 rounded-2xl overflow-hidden border border-white/15 cursor-pointer shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange-300/50">
+              <div class="h-36 sm:h-40 relative overflow-hidden bg-black flex items-center justify-center">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-traffic-in-the-city-at-night-4152-large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="play" class="w-4 h-4 fill-current text-white ml-0.5"></i>
+                  </div>
+                </div>
+                <span class="absolute top-2.5 left-2.5 text-[9px] font-mono uppercase bg-black/60 px-2 py-0.5 rounded text-cyan-300">Work 04</span>
+              </div>
+              <div class="p-4">
+                <h4 class="text-sm font-bold text-white font-display">Neon Nocturne</h4>
+                <p class="text-[11px] text-stone-300/80 mt-1 line-clamp-1">Urban low-light mood study</p>
+              </div>
+            </div>
+
+            <!-- Work 5 -->
+            <div onclick="openVideoModal('Silken Strands', 'Sony Alpha 6100 • Fashion Lighting', 'https://assets.mixkit.co/videos/preview/mixkit-model-posing-in-a-studio-setting-42907-large.mp4')" class="group relative bg-black/40 rounded-2xl overflow-hidden border border-white/15 cursor-pointer shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange-300/50">
+              <div class="h-36 sm:h-40 relative overflow-hidden bg-black flex items-center justify-center">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-model-posing-in-a-studio-setting-42907-large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="play" class="w-4 h-4 fill-current text-white ml-0.5"></i>
+                  </div>
+                </div>
+                <span class="absolute top-2.5 left-2.5 text-[9px] font-mono uppercase bg-black/60 px-2 py-0.5 rounded text-pink-300">Work 05</span>
+              </div>
+              <div class="p-4">
+                <h4 class="text-sm font-bold text-white font-display">Silken Strands</h4>
+                <p class="text-[11px] text-stone-300/80 mt-1 line-clamp-1">High-end apparel brand film</p>
+              </div>
+            </div>
+
+            <!-- Work 6 -->
+            <div onclick="openVideoModal('Alpine Solitude', 'Canon EOS 200D • Landscape Doc', 'https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-pine-forest-and-mountains-41584-large.mp4')" class="group relative bg-black/40 rounded-2xl overflow-hidden border border-white/15 cursor-pointer shadow-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-orange-300/50">
+              <div class="h-36 sm:h-40 relative overflow-hidden bg-black flex items-center justify-center">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                  <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-pine-forest-and-mountains-41584-large.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                  <div class="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i data-lucide="play" class="w-4 h-4 fill-current text-white ml-0.5"></i>
+                  </div>
+                </div>
+                <span class="absolute top-2.5 left-2.5 text-[9px] font-mono uppercase bg-black/60 px-2 py-0.5 rounded text-indigo-300">Work 06</span>
+              </div>
+              <div class="p-4">
+                <h4 class="text-sm font-bold text-white font-display">Alpine Solitude</h4>
+                <p class="text-[11px] text-stone-300/80 mt-1 line-clamp-1">Mountain summit documentary study</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 3: ABOUT (Shinjan Chatterjee & Background)              -->
+      <!-- ============================================================ -->
+      <section class="slide relative w-full h-screen flex items-center justify-center px-6 md:px-20 bg-gradient-to-b from-[#829683] to-[#7b8e7c] overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/15 via-transparent to-black/30 pointer-events-none"></div>
+
+        <div class="relative z-20 max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs font-mono uppercase tracking-[0.25em] text-orange-200/90 font-bold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rust"></span> Section 03 / About
+            </span>
+            <h2 class="text-4xl sm:text-5xl font-display font-extrabold text-white leading-tight">
+              Behind the lens & philosophy.
+            </h2>
+            <p class="text-stone-200 text-sm sm:text-base leading-relaxed">
+              Hey there! I’m Shinjan Chatterjee—a passionate storyteller, independent filmmaker, and director & DOP who loves finding the exact emotion in every shadow and beam of light. 
+            </p>
+            <p class="text-stone-200/90 text-xs sm:text-sm leading-relaxed">
+              Whether I’m operating handheld cameras on location or shaping tones in the color suite, I approach every project with genuine curiosity, dedication, and a relentless drive to bring raw human stories to life.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-stone-100 font-mono">#VisualStoryteller</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-stone-100 font-mono">#CollaborativeDirector</span>
+            </div>
+          </div>
+
+          <!-- About Profile / Details Card -->
+          <div class="lg:col-span-7 bg-black/30 border border-white/15 rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-6">
+            <div class="flex items-center gap-4 border-b border-white/10 pb-4">
+              <div class="w-14 h-14 rounded-2xl bg-rust/40 border border-rust/60 flex items-center justify-center text-orange-200 font-display font-black text-xl">
+                SC
+              </div>
+              <div class="flex-1 flex items-center justify-between">
+                <div>
+                  <h3 class="text-xl font-bold text-white font-display">Shinjan Chatterjee</h3>
+                  <p class="text-xs font-mono text-orange-200/80">Filmmaker · Director & DOP</p>
+                </div>
+                <a href="http://www.linkedin.com/in/shinjanchatterjee13022001" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-mono text-orange-200 hover:text-white flex items-center gap-1.5 transition-all">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                  <span>LinkedIn Profile</span>
+                </a>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-stone-300">
+              <div class="p-4 rounded-xl bg-black/25 border border-white/10">
+                <span class="font-mono text-[10px] uppercase text-orange-300 block mb-1">My Approach</span>
+                <p class="leading-relaxed">I believe great filmmaking is as much about listening and collaboration as it is about gear. Every frame is built to serve the characters and the mood.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-black/25 border border-white/10">
+                <span class="font-mono text-[10px] uppercase text-orange-300 block mb-1">On Set & Beyond</span>
+                <p class="leading-relaxed">Calm under pressure, adaptable with tight setups, and deeply invested in seeing a creative vision through from script to final grade.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button onclick="openModal('GearKit')" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold uppercase tracking-wider text-white transition-all">
+                View Equipment Arsenal
+              </button>
+              <button onclick="goToSlide(3)" class="text-xs font-mono text-orange-200 hover:text-white flex items-center gap-1 uppercase tracking-wider">
+                <span>View Capabilities</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 4: CAPABILITIES (Call Sheet Table matching theme)       -->
+      <!-- ============================================================ -->
+      <section class="slide relative w-full h-screen flex items-center justify-center px-6 md:px-20 bg-gradient-to-b from-[#7b8e7c] to-[#6a7d6b] overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-black/25 pointer-events-none"></div>
+
+        <div class="max-w-6xl w-full mx-auto z-20 space-y-6 pt-12 md:pt-0">
+          
+          <!-- Header Bar matching portfolio theme -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-white/15 pb-4">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-[0.25em] text-orange-200/90 font-bold flex items-center gap-2 mb-1">
+                <span class="w-2 h-2 rounded-full bg-rust"></span> Section 04 / Capabilities & Services
+              </span>
+              <h2 class="text-3xl sm:text-5xl font-display font-extrabold text-white">Technical Arsenal</h2>
+            </div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-stone-200/80 mt-2 sm:mt-0">Call Sheet</span>
+          </div>
+
+          <!-- Table Header Labels -->
+          <div class="hidden sm:grid grid-cols-12 text-[10px] font-mono text-stone-200/70 uppercase tracking-widest px-4 pb-2 border-b border-white/10">
+            <div class="col-span-1">No.</div>
+            <div class="col-span-5">Service</div>
+            <div class="col-span-3">Format</div>
+            <div class="col-span-3">Deliverable</div>
+          </div>
+
+          <!-- Table Rows with Frosted Glass Styling -->
+          <div class="space-y-2 font-mono text-xs sm:text-sm">
+            
+            <!-- Row 01 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center px-5 py-3.5 rounded-2xl bg-black/30 hover:bg-black/45 border border-white/15 transition-all duration-300">
+              <div class="col-span-1 text-orange-300 font-bold mb-1 sm:mb-0">01</div>
+              <div class="col-span-5 font-bold uppercase tracking-wider text-white">Brand Films</div>
+              <div class="col-span-3 text-stone-200">16:9 / 9:16</div>
+              <div class="col-span-3 text-stone-200">Master + cutdowns</div>
+            </div>
+
+            <!-- Row 02 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center px-5 py-3.5 rounded-2xl bg-black/30 hover:bg-black/45 border border-white/15 transition-all duration-300">
+              <div class="col-span-1 text-orange-300 font-bold mb-1 sm:mb-0">02</div>
+              <div class="col-span-5 font-bold uppercase tracking-wider text-white">Short Films</div>
+              <div class="col-span-3 text-stone-200">Festival / OTT</div>
+              <div class="col-span-3 text-stone-200">Full cut + trailer</div>
+            </div>
+
+            <!-- Row 03 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center px-5 py-3.5 rounded-2xl bg-black/30 hover:bg-black/45 border border-white/15 transition-all duration-300">
+              <div class="col-span-1 text-orange-300 font-bold mb-1 sm:mb-0">03</div>
+              <div class="col-span-5 font-bold uppercase tracking-wider text-white">Documentary</div>
+              <div class="col-span-3 text-stone-200">Long-form</div>
+              <div class="col-span-3 text-stone-200">Cut + festival master</div>
+            </div>
+
+            <!-- Row 04 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center px-5 py-3.5 rounded-2xl bg-black/30 hover:bg-black/45 border border-white/15 transition-all duration-300">
+              <div class="col-span-1 text-orange-300 font-bold mb-1 sm:mb-0">04</div>
+              <div class="col-span-5 font-bold uppercase tracking-wider text-white">Campaign Shoots</div>
+              <div class="col-span-3 text-stone-200">Photo + video</div>
+              <div class="col-span-3 text-stone-200">Full campaign set</div>
+            </div>
+
+            <!-- Row 05 -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 items-center px-5 py-3.5 rounded-2xl bg-black/30 hover:bg-black/45 border border-white/15 transition-all duration-300">
+              <div class="col-span-1 text-orange-300 font-bold mb-1 sm:mb-0">05</div>
+              <div class="col-span-5 font-bold uppercase tracking-wider text-white">Product Shoots</div>
+              <div class="col-span-3 text-stone-200">Studio / on-location</div>
+              <div class="col-span-3 text-stone-200">Stills + loop edits</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 5: CONTACT & PRODUCTION INQUIRIES                       -->
+      <!-- ============================================================ -->
+      <section class="slide relative w-full h-screen flex items-center justify-center px-6 md:px-20 bg-gradient-to-b from-[#6a7d6b] to-[#455446] overflow-hidden">
+        <div class="relative z-20 max-w-3xl w-full text-center space-y-8">
+          <span class="inline-block text-xs font-mono uppercase tracking-[0.3em] text-orange-200 font-bold bg-black/20 px-4 py-1.5 rounded-full border border-white/10">
+            Section 05 / Contact & Booking
+          </span>
+          <h2 class="text-4xl sm:text-6xl md:text-7xl font-display font-black text-white leading-none tracking-tight">
+            Let's light your next world.
+          </h2>
+          <p class="text-sm sm:text-base text-stone-200 max-w-xl mx-auto font-light leading-relaxed">
+            Currently accepting feature narratives, commercials, and music film inquiries for late 2026. Send treatments, lookbooks, or shoot dates.
+          </p>
+
+          <!-- Direct Email Initiative Action -->
+          <div class="max-w-md mx-auto space-y-3">
+            <a href="mailto:imshinu13@gmail.com" class="block w-full py-4 rounded-full bg-white text-stone-900 font-bold text-xs uppercase tracking-widest hover:bg-orange-100 transition-all shadow-xl text-center">
+              Initiate Email: imshinu13@gmail.com
+            </a>
+            <p class="text-[11px] font-mono text-stone-300/70">Scripts & deck inquiries receive treatment responses within 24 hours.</p>
+          </div>
+
+          <!-- Studio & Agent Details -->
+          <div class="pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-stone-200/80 text-xs text-left sm:text-center">
+            <div>
+              <p class="font-mono uppercase tracking-widest text-[10px] text-stone-400">Direct Inquiries</p>
+              <p class="font-bold text-white mt-1">
+                <a href="tel:+917277262476" class="text-orange-200 hover:underline">+91 7277262476</a>
+              </p>
+            </div>
+            <div>
+              <p class="font-mono uppercase tracking-widest text-[10px] text-stone-400">Professional Network</p>
+              <a href="http://www.linkedin.com/in/shinjanchatterjee13022001" target="_blank" rel="noopener noreferrer" class="font-bold text-orange-200 hover:text-white mt-1 inline-flex items-center gap-1 underline">LinkedIn Profile ↗</a>
+            </div>
+            <div>
+              <p class="font-mono uppercase tracking-widest text-[10px] text-stone-400">Based / Transit</p>
+              <p class="font-bold text-emerald-300 mt-1">● Delhi In / Worldwide</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- FLOATING SIDE PAGINATION DOTS (5 Dots) -->
+  <aside class="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-3">
+    <button onclick="goToSlide(0)" class="slide-indicator w-2.5 h-8 rounded-full bg-white transition-all duration-300" title="01 - Work" aria-label="Go to Work section" data-index="0"></button>
+    <button onclick="goToSlide(1)" class="slide-indicator w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/70 transition-all duration-300" title="02 - Films & Videos" aria-label="Go to Films & Videos section" data-index="1"></button>
+    <button onclick="goToSlide(2)" class="slide-indicator w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/70 transition-all duration-300" title="03 - About" aria-label="Go to About section" data-index="2"></button>
+    <button onclick="goToSlide(3)" class="slide-indicator w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/70 transition-all duration-300" title="04 - Capabilities" aria-label="Go to Capabilities section" data-index="3"></button>
+    <button onclick="goToSlide(4)" class="slide-indicator w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/70 transition-all duration-300" title="05 - Contact" aria-label="Go to Contact section" data-index="4"></button>
+  </aside>
+
+  <!-- BOTTOM STATUS & SCROLL HELPER -->
+  <footer class="fixed bottom-6 left-6 md:left-12 right-6 md:right-12 z-40 flex items-center justify-between text-xs font-mono text-stone-300/80 pointer-events-none">
+    <div class="flex items-center gap-3">
+      <span id="slideCounter" class="bg-black/25 px-3 py-1 rounded-full border border-white/10 backdrop-blur-sm">01 / 05</span>
+      <span class="hidden sm:inline text-[11px] opacity-70">SHINJAN CHATTERJEE // FILMMAKER</span>
+    </div>
+
+    <button onclick="nextSlide()" aria-label="Go to next section" class="pointer-events-auto flex items-center gap-2 hover:text-white transition-colors">
+      <span class="tracking-widest uppercase text-[10px] font-bold">Next Frame</span>
+      <i data-lucide="chevrons-down" class="w-4 h-4 animate-bounce"></i>
+    </button>
+  </footer>
+
+  <!-- FULL VIDEO PLAYBACK MODAL DIALOG -->
+  <div id="videoModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="bg-[#1c241d] border border-white/20 rounded-3xl p-6 sm:p-8 max-w-3xl w-full text-stone-100 shadow-2xl transform scale-95 transition-transform duration-300" id="videoModalCard">
+      <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-4">
+        <div>
+          <h3 id="modalVideoTitle" class="text-xl font-display font-bold text-white">Project Title</h3>
+          <span id="modalVideoMeta" class="text-[10px] font-mono uppercase text-orange-200">Camera Specs</span>
+        </div>
+        <button onclick="closeVideoModal()" aria-label="Close video player" class="p-2 rounded-full hover:bg-white/10 text-stone-300 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Full Player Container -->
+      <div class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden border border-white/15 shadow-inner">
+        <video id="activeModalVideo" controls autoplay class="w-full h-full object-cover">
+          <source src="" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-4">
+        <span class="text-[11px] font-mono text-stone-400">Shinjan Chatterjee Cinema Archive</span>
+        <button onclick="closeVideoModal()" class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase tracking-wider">
+          Close Player
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERAL DETAIL MODAL DIALOG -->
+  <div id="infoModal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="bg-[#263127] border border-white/20 rounded-3xl p-6 sm:p-8 max-w-xl w-full text-stone-100 shadow-2xl transform scale-95 transition-transform duration-300" id="modalCard">
+      <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="p-2 rounded-lg bg-rust/30 text-orange-300">
+            <i data-lucide="video" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="modalTitle" class="text-xl font-display font-bold text-white">Project Specs</h3>
+            <span id="modalMeta" class="text-[10px] font-mono uppercase text-orange-200/80">Filmmaking Production Brief</span>
+          </div>
+        </div>
+        <button onclick="closeModal()" aria-label="Close details panel" class="p-1.5 rounded-full hover:bg-white/10 text-stone-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modalBody" class="text-stone-300 text-sm leading-relaxed mb-6 space-y-3">
+        Detailed information will appear here.
+      </div>
+
+      <div class="flex items-center justify-between border-t border-white/10 pt-4">
+        <span class="text-[11px] font-mono text-stone-400">Shinjan Chatterjee Filmmaker</span>
+        <div class="flex gap-3">
+          <button onclick="closeModal()" class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase tracking-wider">
+            Close
+          </button>
+          <button onclick="goToSlide(4); closeModal();" class="px-5 py-2 rounded-full bg-white text-stone-900 font-bold text-xs uppercase tracking-wider hover:bg-orange-100">
+            Request Lookbook
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastBox" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 bg-stone-900/90 text-white border border-white/20 px-5 py-2.5 rounded-full text-xs font-mono shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <i data-lucide="camera" class="w-4 h-4 text-orange-300"></i>
+    <span id="toastMsg">Filmmaking brief loaded</span>
+  </div>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    lucide.createIcons();
+
+    let currentSlide = 0;
+    const totalSlides = 5;
+    let isTransitioning = false;
+    const slideTrack = document.getElementById('slideTrack');
+    const slideIndicators = document.querySelectorAll('.slide-indicator');
+    const navItems = document.querySelectorAll('.nav-item');
+    const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+    const slideCounter = document.getElementById('slideCounter');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // MOBILE / TABLET MENU TOGGLE
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+    let isMobileMenuOpen = false;
+
+    function toggleMobileMenu() {
+      isMobileMenuOpen = !isMobileMenuOpen;
+      if (isMobileMenuOpen) {
+        mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        mobileMenuBtn.setAttribute('aria-label', 'Close navigation menu');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        mobileMenuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+
+    function goToSlideMobile(index) {
+      goToSlide(index);
+      toggleMobileMenu();
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides || isTransitioning) return;
+      isTransitioning = true;
+      currentSlide = index;
+
+      slideTrack.style.transform = `translateY(-${currentSlide * 100}vh)`;
+
+      slideIndicators.forEach((ind, i) => {
+        if (i === currentSlide) {
+          ind.classList.remove('w-2.5', 'h-2.5', 'bg-white/30');
+          ind.classList.add('w-2.5', 'h-8', 'bg-white');
+        } else {
+          ind.classList.remove('h-8', 'bg-white');
+          ind.classList.add('w-2.5', 'h-2.5', 'bg-white/30');
+        }
+      });
+
+      navItems.forEach(item => {
+        const target = parseInt(item.getAttribute('data-slide'));
+        if (target === currentSlide) {
+          item.className = "nav-item px-3 py-1.5 rounded-full text-xs tracking-widest font-bold uppercase transition-all duration-300 bg-white text-stone-800 shadow-sm";
+        } else if (!isNaN(target)) {
+          item.className = "nav-item px-3 py-1.5 rounded-full text-xs tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10";
+        }
+      });
+
+      mobileNavItems.forEach(item => {
+        const target = parseInt(item.getAttribute('data-slide'));
+        if (target === currentSlide) {
+          item.className = "mobile-nav-item px-8 py-3 rounded-full text-sm tracking-widest font-bold uppercase transition-all duration-300 bg-white text-stone-800 shadow-sm";
+        } else if (!isNaN(target)) {
+          item.className = "mobile-nav-item px-8 py-3 rounded-full text-sm tracking-widest font-semibold uppercase text-stone-200/80 hover:text-white transition-all duration-300 hover:bg-white/10";
+        }
+      });
+
+      // Only render/rotate the 3D FX3 camera while its Work slide is visible (saves battery/GPU elsewhere)
+      isThreeSceneActive = (currentSlide === 0);
+
+      slideCounter.textContent = `0${currentSlide + 1} / 0${totalSlides}`;
+      playThumpTone(180 - currentSlide * 25);
+
+      setTimeout(() => {
+        isTransitioning = false;
+      }, 850);
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+      else goToSlide(0);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    let lastWheelTime = 0;
+    window.addEventListener('wheel', (e) => {
+      if (currentSlide === 1) {
+        const s2 = document.querySelector('.slide:nth-child(2)');
+        if (s2 && s2.scrollTop > 0 && e.deltaY < 0) return;
+        if (s2 && s2.scrollTop < s2.scrollHeight - s2.clientHeight && e.deltaY > 0) return;
+      }
+      const now = Date.now();
+      if (now - lastWheelTime < 600) return;
+      if (Math.abs(e.deltaY) > 25) {
+        lastWheelTime = now;
+        if (e.deltaY > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const touchEndY = e.changedTouches[0].clientY;
+      const diff = touchStartY - touchEndY;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // THREE.JS ULTRA-DETAILED SONY FX3 3D CAMERA RIG
+    let scene, camera, renderer, fx3Group;
+    let isThreeSceneActive = true;
+    let targetRotationX = 0.25, targetRotationY = -0.7;
+    let mouseX = 0, mouseY = 0;
+    let windowHalfX = window.innerWidth / 2;
+    let windowHalfY = window.innerHeight / 2;
+    let isDragging = false;
+    let previousMousePosition = { x: 0, y: 0 };
+
+    function initThreeCamera() {
+      const container = document.getElementById('threeContainer');
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(3.65, 2.05, 6.15);
+      camera.lookAt(0, 0.05, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      container.appendChild(renderer.domElement);
+
+      // Product-photography lighting
+      scene.add(new THREE.HemisphereLight(0xf4f1e8, 0x172019, 1.15));
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
+      keyLight.position.set(5.5, 7.5, 6);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 2048;
+      keyLight.shadow.mapSize.height = 2048;
+      keyLight.shadow.camera.near = 0.5;
+      keyLight.shadow.camera.far = 30;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x7dd3fc, 2.15);
+      rimLight.position.set(-6, 2.5, -5);
+      scene.add(rimLight);
+
+      const warmFill = new THREE.DirectionalLight(0xfed7aa, 1.25);
+      warmFill.position.set(2, 4, -7);
+      scene.add(warmFill);
+
+      const topLight = new THREE.PointLight(0xffffff, 1.15, 12);
+      topLight.position.set(0, 7, 3);
+      scene.add(topLight);
+
+      fx3Group = new THREE.Group();
+
+      // ---------- MATERIALS ----------
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: 0x202124, roughness: 0.48, metalness: 0.78
+      });
+      const bodyEdgeMat = new THREE.MeshStandardMaterial({
+        color: 0x292a2d, roughness: 0.38, metalness: 0.82
+      });
+      const rubberMat = new THREE.MeshStandardMaterial({
+        color: 0x101113, roughness: 0.93, metalness: 0.02
+      });
+      const rubberFineMat = new THREE.MeshStandardMaterial({
+        color: 0x18191b, roughness: 0.82, metalness: 0.04
+      });
+      const aluminumMat = new THREE.MeshStandardMaterial({
+        color: 0xbfc1c5, roughness: 0.24, metalness: 0.96
+      });
+      const darkMetalMat = new THREE.MeshStandardMaterial({
+        color: 0x34363a, roughness: 0.32, metalness: 0.92
+      });
+      const blackMetalMat = new THREE.MeshStandardMaterial({
+        color: 0x090a0b, roughness: 0.29, metalness: 0.88
+      });
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x081015, roughness: 0.055, metalness: 0.22,
+        transmission: 0.22, transparent: true, opacity: 0.96,
+        clearcoat: 1.0, clearcoatRoughness: 0.04
+      });
+      const screenMat = new THREE.MeshStandardMaterial({
+        color: 0x071018, roughness: 0.18, metalness: 0.15
+      });
+      const redMat = new THREE.MeshStandardMaterial({
+        color: 0x9b2f22, roughness: 0.22, metalness: 0.18
+      });
+      const whiteMat = new THREE.MeshStandardMaterial({
+        color: 0xe7e7e4, roughness: 0.36, metalness: 0.05
+      });
+      const sensorMat = new THREE.MeshPhysicalMaterial({
+        color: 0x1d4ed8, roughness: 0.2, metalness: 0.55,
+        clearcoat: 1.0, clearcoatRoughness: 0.12
+      });
+
+      // ---------- GEOMETRY HELPERS ----------
+      function roundedBox(w, h, d, r, mat, bevel = 0.035) {
+        const shape = new THREE.Shape();
+        const x = -w / 2, y = -h / 2;
+        shape.moveTo(x + r, y);
+        shape.lineTo(x + w - r, y);
+        shape.quadraticCurveTo(x + w, y, x + w, y + r);
+        shape.lineTo(x + w, y + h - r);
+        shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        shape.lineTo(x + r, y + h);
+        shape.quadraticCurveTo(x, y + h, x, y + h - r);
+        shape.lineTo(x, y + r);
+        shape.quadraticCurveTo(x, y, x + r, y);
+
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: d,
+          bevelEnabled: true,
+          bevelSegments: 3,
+          bevelSize: bevel,
+          bevelThickness: bevel,
+          curveSegments: 5
+        });
+        geo.center();
+        return new THREE.Mesh(geo, mat);
+      }
+
+      function addCylinder(radius, depth, x, y, z, mat, segments = 32, rotX = 0, rotY = 0, rotZ = 0) {
+        const geo = new THREE.CylinderGeometry(radius, radius, depth, segments);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z);
+        mesh.rotation.set(rotX, rotY, rotZ);
+        mesh.castShadow = true;
+        fx3Group.add(mesh);
+        return mesh;
+      }
+
+      function addBox(w, h, d, x, y, z, mat, bevel = 0.018) {
+        const mesh = roundedBox(w, h, d, Math.min(bevel * 3, w / 4, h / 4), mat, bevel);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        fx3Group.add(mesh);
+        return mesh;
+      }
+
+      function addScrew(x, y, z, scale = 1) {
+        const screw = addCylinder(0.028 * scale, 0.012 * scale, x, y, z, aluminumMat, 16, Math.PI / 2, 0, 0);
+        return screw;
+      }
+
+      function addKnurlRing(radius, depth, z, mat, teeth = 48) {
+        const ring = new THREE.Group();
+        const base = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, depth, 64),
+          mat
+        );
+        base.rotation.x = Math.PI / 2;
+        ring.add(base);
+
+        for (let i = 0; i < teeth; i++) {
+          const a = (i / teeth) * Math.PI * 2;
+          const tooth = new THREE.Mesh(
+            new THREE.BoxGeometry(0.026, depth * 1.02, 0.055),
+            mat
+          );
+          tooth.position.set(Math.cos(a) * (radius + 0.012), 0, z + Math.sin(a) * (radius + 0.012));
+          tooth.rotation.y = a;
+          tooth.rotation.x = Math.PI / 2;
+          ring.add(tooth);
+        }
+        ring.position.z = 0;
+        return ring;
+      }
+
+      // ---------- 1. FX3 MAIN BODY ----------
+      const body = roundedBox(2.34, 1.48, 1.18, 0.17, bodyMat, 0.055);
+      body.castShadow = true;
+      fx3Group.add(body);
+
+      // Front/right shell inset and side panel seams
+      addBox(1.86, 1.12, 0.025, 0.03, 0.02, 0.61, bodyEdgeMat, 0.012);
+      addBox(0.035, 1.12, 0.015, -0.98, 0.01, 0.625, blackMetalMat, 0.006);
+      addBox(0.035, 1.12, 0.015, 0.99, 0.01, 0.625, blackMetalMat, 0.006);
+
+      // Lower chassis rail
+      addBox(2.08, 0.16, 1.02, 0.0, -0.77, 0.0, blackMetalMat, 0.035);
+
+      // Bottom tripod socket
+      addCylinder(0.16, 0.06, 0, -0.87, 0, darkMetalMat, 32, 0, 0, 0);
+      addCylinder(0.085, 0.065, 0, -0.90, 0, blackMetalMat, 24, 0, 0, 0);
+
+      // Front body screws
+      [[-0.9,0.57,0.62],[0.88,0.57,0.62],[-0.9,-0.53,0.62],[0.88,-0.53,0.62]].forEach(p => addScrew(...p, 0.8));
+
+      // ---------- 2. RIGHT ERGONOMIC GRIP ----------
+      const grip = new THREE.Group();
+      const gripCore = roundedBox(0.58, 1.42, 0.86, 0.21, rubberMat, 0.055);
+      gripCore.position.set(1.20, -0.03, 0.03);
+      gripCore.rotation.z = 0.075;
+      grip.add(gripCore);
+
+      // Grip contour ribs
+      for (let i = 0; i < 11; i++) {
+        const rib = new THREE.Mesh(
+          new THREE.TorusGeometry(0.285, 0.018, 8, 28),
+          rubberFineMat
+        );
+        rib.rotation.x = Math.PI / 2;
+        rib.position.set(1.20, 0.50 - i * 0.105, 0.03);
+        rib.scale.set(1.0, 0.72, 1.0);
+        grip.add(rib);
+      }
+
+      // Shutter / top grip control cluster
+      const shutter = addCylinder(0.075, 0.045, 1.17, 0.735, 0.17, blackMetalMat, 24, Math.PI / 2, 0, 0);
+      shutter.position.y = 0.75;
+      const shutterInner = addCylinder(0.043, 0.052, 1.17, 0.78, 0.17, aluminumMat, 20, Math.PI / 2, 0, 0);
+      shutterInner.position.y = 0.78;
+      addBox(0.16, 0.07, 0.12, 1.13, 0.70, 0.18, darkMetalMat, 0.02);
+
+      // Strap lug
+      addBox(0.11, 0.17, 0.10, 1.49, -0.48, 0.08, aluminumMat, 0.025);
+
+      fx3Group.add(grip);
+
+      // ---------- 3. TOP PLATE + RECORD CONTROLS ----------
+      addBox(1.72, 0.10, 0.82, -0.05, 0.79, 0.0, bodyEdgeMat, 0.025);
+
+      // Record button with recessed bezel
+      addCylinder(0.125, 0.055, 0.67, 0.855, 0.13, blackMetalMat, 28, Math.PI / 2, 0, 0);
+      addCylinder(0.085, 0.075, 0.67, 0.89, 0.13, redMat, 28, Math.PI / 2, 0, 0);
+
+      // Mode dial
+      addCylinder(0.105, 0.075, 0.30, 0.855, 0.17, darkMetalMat, 32, Math.PI / 2, 0, 0);
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2;
+        addBox(0.018, 0.075, 0.035, 0.30 + Math.cos(a) * 0.105, 0.855, 0.17 + Math.sin(a) * 0.105, blackMetalMat, 0.004);
+      }
+
+      // Power switch
+      addBox(0.20, 0.045, 0.11, -0.28, 0.855, 0.18, blackMetalMat, 0.012);
+      addBox(0.045, 0.07, 0.05, -0.31, 0.89, 0.18, aluminumMat, 0.008);
+
+      // Function buttons
+      [-0.62, -0.45].forEach(x => addCylinder(0.052, 0.045, x, 0.855, 0.18, blackMetalMat, 20, Math.PI / 2, 0, 0));
+
+      // ---------- 4. XLR TOP HANDLE ----------
+      const handle = new THREE.Group();
+
+      addBox(1.62, 0.18, 0.52, -0.05, 1.22, 0.0, rubberMat, 0.045);
+      addBox(0.17, 0.54, 0.18, -0.69, 1.00, 0.0, darkMetalMat, 0.035);
+      addBox(0.17, 0.54, 0.18, 0.59, 1.00, 0.0, darkMetalMat, 0.035);
+
+      // Top rail / mounting slots
+      addBox(1.18, 0.055, 0.18, -0.05, 1.34, 0.0, aluminumMat, 0.012);
+      for (let i = 0; i < 7; i++) {
+        addBox(0.09, 0.035, 0.10, -0.53 + i * 0.16, 1.38, 0.0, blackMetalMat, 0.008);
+      }
+
+      // Handle controls / mic mounts
+      [0.35, 0.50].forEach(x => {
+        addCylinder(0.055, 0.055, x, 1.13, 0.23, blackMetalMat, 24, Math.PI / 2, 0, 0);
+      });
+
+      // XLR sockets facing rear
+      [-0.40, -0.08].forEach(x => {
+        addCylinder(0.11, 0.10, x, 1.06, -0.34, aluminumMat, 32, 0, 0, 0);
+        addCylinder(0.075, 0.015, x, 1.06, -0.395, blackMetalMat, 24, 0, 0, 0);
+        for (let p = 0; p < 3; p++) {
+          const a = (p / 3) * Math.PI * 2;
+          addCylinder(0.012, 0.018, x + Math.cos(a)*0.036, 1.06 + Math.sin(a)*0.036, -0.405, aluminumMat, 10, 0, 0, 0);
+        }
+      });
+
+      // Handle mounting screws
+      [[-0.68,1.02,0.28],[0.58,1.02,0.28],[-0.68,1.02,-0.28],[0.58,1.02,-0.28]].forEach(p => addScrew(...p, 0.75));
+      fx3Group.add(handle);
+
+      // ---------- 5. E-MOUNT + SENSOR ----------
+      const mountOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.78,0.78,0.11,64), aluminumMat);
+      mountOuter.rotation.x = Math.PI/2;
+      mountOuter.position.set(0,-0.03,0.66);
+      mountOuter.castShadow = true;
+      fx3Group.add(mountOuter);
+
+      const mountBlack = new THREE.Mesh(new THREE.CylinderGeometry(0.68,0.68,0.12,64), blackMetalMat);
+      mountBlack.rotation.x = Math.PI/2;
+      mountBlack.position.set(0,-0.03,0.725);
+      fx3Group.add(mountBlack);
+
+      // Mount screw ring
+      for (let i=0;i<6;i++) {
+        const a=(i/6)*Math.PI*2;
+        addScrew(Math.cos(a)*0.60, -0.03 + Math.sin(a)*0.60, 0.80, 0.7);
+      }
+
+      // Electronic contacts
+      for (let i=0;i<11;i++) {
+        const contact = new THREE.Mesh(new THREE.BoxGeometry(0.035,0.055,0.018), aluminumMat);
+        contact.position.set(-0.18+i*0.036,0.12,0.805);
+        fx3Group.add(contact);
+      }
+
+      // Sensor cavity + sensor surface
+      const sensorCavity = new THREE.Mesh(new THREE.CylinderGeometry(0.49,0.49,0.08,64), blackMetalMat);
+      sensorCavity.rotation.x=Math.PI/2;
+      sensorCavity.position.set(0,-0.03,0.79);
+      fx3Group.add(sensorCavity);
+
+      const sensor = new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.42), sensorMat);
+      sensor.position.set(0,-0.03,0.835);
+      fx3Group.add(sensor);
+
+      // Sensor frame
+      const frame = new THREE.Mesh(new THREE.RingGeometry(0.42,0.48,64), darkMetalMat);
+      frame.position.set(0,-0.03,0.84);
+      fx3Group.add(frame);
+
+      // Lens release button + alignment marker
+      addCylinder(0.07,0.045,-0.78,-0.02,0.75,darkMetalMat,24,Math.PI/2,0,0);
+      addCylinder(0.028,0.018,0.58,0.40,0.82,redMat,20,Math.PI/2,0,0);
+
+      // ---------- 6. DETAILED LENS ----------
+      const lens = new THREE.Group();
+
+      function lensCylinder(radius, depth, z, mat, segments=64) {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,depth,segments),mat);
+        m.rotation.x=Math.PI/2;
+        m.position.z=z;
+        m.castShadow=true;
+        lens.add(m);
+        return m;
+      }
+
+      lensCylinder(0.79,0.34,0.98,blackMetalMat);
+      lensCylinder(0.73,0.15,1.16,darkMetalMat);
+      lensCylinder(0.76,0.08,1.28,blackMetalMat);
+
+      // Focus ring
+      const focusRing = lensCylinder(0.79,0.27,1.46,rubberFineMat);
+      for(let i=0;i<54;i++){
+        const a=(i/54)*Math.PI*2;
+        const tooth=new THREE.Mesh(new THREE.BoxGeometry(0.024,0.30,0.06),blackMetalMat);
+        tooth.position.set(Math.cos(a)*0.80,Math.sin(a)*0.80,1.46);
+        tooth.rotation.z=a;
+        lens.add(tooth);
+      }
+
+      // Thin metallic accent
+      lensCylinder(0.805,0.035,1.62,aluminumMat);
+      lensCylinder(0.78,0.11,1.69,blackMetalMat);
+
+      // Front filter ring
+      lensCylinder(0.735,0.10,1.79,darkMetalMat);
+      lensCylinder(0.69,0.045,1.85,blackMetalMat);
+
+      // Front glass and inner glass
+      lensCylinder(0.655,0.018,1.89,glassMat);
+      lensCylinder(0.50,0.012,1.902,screenMat);
+
+      // Aperture blades approximation
+      for(let i=0;i<8;i++){
+        const a=(i/8)*Math.PI*2;
+        const blade=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.018,0.012),blackMetalMat);
+        blade.position.set(Math.cos(a)*0.18,Math.sin(a)*0.18,1.914);
+        blade.rotation.z=a+0.28;
+        lens.add(blade);
+      }
+
+      // Front retaining ring and tiny screws
+      lensCylinder(0.715,0.022,1.925,aluminumMat);
+      for(let i=0;i<8;i++){
+        const a=(i/8)*Math.PI*2;
+        const s=new THREE.Mesh(new THREE.SphereGeometry(0.018,10,10),blackMetalMat);
+        s.position.set(Math.cos(a)*0.66,Math.sin(a)*0.66,1.94);
+        lens.add(s);
+      }
+
+      // Lens barrel rings / subtle markings
+      [1.05,1.33,1.58,1.74].forEach(z => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.77,0.012,8,64), aluminumMat);
+        ring.position.z=z;
+        lens.add(ring);
+      });
+
+      // Focus-distance marker
+      addBox(0.028,0.12,0.012,0.0,0.70,1.62,whiteMat,0.003);
+
+      lens.position.set(0,-0.05,0.0);
+      lens.rotation.z=0;
+      fx3Group.add(lens);
+
+      // ---------- 7. LEFT I/O PANEL ----------
+      addBox(0.13,1.20,0.94,-1.20,0.0,0.0,rubberMat,0.022);
+      addBox(0.045,1.05,0.72,-1.27,0.0,0.0,blackMetalMat,0.012);
+
+      // Individual recessed ports
+      const ports = [
+        {y:0.47,w:0.28,h:0.10},
+        {y:0.22,w:0.34,h:0.12},
+        {y:-0.04,w:0.31,h:0.12},
+        {y:-0.31,w:0.36,h:0.12},
+        {y:-0.56,w:0.29,h:0.10}
+      ];
+      ports.forEach((p,i)=>{
+        addBox(p.w,p.h,0.035,-1.31,p.y,0.02,blackMetalMat,0.012);
+        addBox(p.w*0.72,p.h*0.46,0.018,-1.335,p.y,0.02,aluminumMat,0.004);
+        addScrew(-1.345,p.y+p.h*0.42,0.20,0.45);
+        addScrew(-1.345,p.y-p.h*0.42,0.20,0.45);
+      });
+
+      // Port door seam
+      addBox(0.018,0.98,0.015,-1.365,-0.02,0.45,bodyEdgeMat,0.004);
+
+      // ---------- 8. REAR LCD / CONTROL AREA ----------
+      addBox(1.50,0.88,0.10,-0.02,0.04,-0.62,blackMetalMat,0.035);
+      addBox(1.34,0.73,0.025,-0.02,0.04,-0.68,screenMat,0.018);
+
+      // LCD glass highlights
+      const lcdHighlight = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.12,0.045),
+        new THREE.MeshBasicMaterial({color:0x29424e,transparent:true,opacity:0.45})
+      );
+      lcdHighlight.position.set(-0.05,0.31,-0.695);
+      lcdHighlight.rotation.x=Math.PI/2;
+      fx3Group.add(lcdHighlight);
+
+      // Rear wheel
+      addCylinder(0.17,0.055,0.77,0.02,-0.72,darkMetalMat,32,Math.PI/2,0,0);
+      for(let i=0;i<18;i++){
+        const a=(i/18)*Math.PI*2;
+        addBox(0.018,0.075,0.03,0.77+Math.cos(a)*0.17,0.02+Math.sin(a)*0.17,-0.75,blackMetalMat,0.004);
+      }
+
+      // Rear buttons
+      [[0.47,0.34], [0.47,0.13], [0.47,-0.10], [0.47,-0.32]].forEach(p=>{
+        addCylinder(0.045,0.045,p[0],p[1],-0.73,blackMetalMat,20,Math.PI/2,0,0);
+      });
+
+      // ---------- 9. TALLY / AF ASSIST / MICRO DETAILS ----------
+      addBox(0.12,0.075,0.04,0.0,0.78,0.60,redMat,0.012);
+      addBox(0.08,0.055,0.04,-0.40,0.72,0.61,darkMetalMat,0.008);
+
+      // Front sensor/AF-assist dot
+      addCylinder(0.035,0.018,0.38,0.54,0.64,glassMat,16,Math.PI/2,0,0);
+
+      // Branding plates
+      addBox(0.52,0.075,0.02,-0.68,0.61,0.625,blackMetalMat,0.006);
+      addBox(0.20,0.025,0.012,-0.80,0.615,0.64,whiteMat,0.002);
+
+      // Dense screw detail along chassis
+      [[-1.05,0.50,0.64],[-1.05,-0.48,0.64],[0.98,0.50,0.64],[0.98,-0.48,0.64],
+       [-0.82,0.68,0.58],[-0.45,0.68,0.58],[0.00,0.68,0.58],[0.45,0.68,0.58]].forEach(p=>addScrew(...p,0.52));
+
+      // Ground / soft shadow catcher
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(20,20),
+        new THREE.ShadowMaterial({color:0x000000,opacity:0.22})
+      );
+      ground.rotation.x=-Math.PI/2;
+      ground.position.y=-0.94;
+      ground.receiveShadow=true;
+      scene.add(ground);
+
+      scene.add(fx3Group);
+
+      // Initial placement
+      fx3Group.position.set(0.82, -0.05, 0.0);
+      fx3Group.scale.setScalar(1.03);
+
+      // ---------- INTERACTION ----------
+      container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        previousMousePosition = {x:e.clientX,y:e.clientY};
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX=(e.clientX-windowHalfX)/windowHalfX;
+        mouseY=(e.clientY-windowHalfY)/windowHalfY;
+        if(!isDragging)return;
+        const dx=e.clientX-previousMousePosition.x;
+        const dy=e.clientY-previousMousePosition.y;
+        targetRotationY += dx*0.008;
+        targetRotationX += dy*0.008;
+        targetRotationX=Math.max(-0.75,Math.min(0.75,targetRotationX));
+        previousMousePosition={x:e.clientX,y:e.clientY};
+      });
+
+      window.addEventListener('mouseup',()=>{isDragging=false;});
+
+      container.addEventListener('touchstart',(e)=>{
+        if(e.touches[0]){
+          isDragging=true;
+          previousMousePosition={x:e.touches[0].clientX,y:e.touches[0].clientY};
+        }
+      },{passive:true});
+
+      window.addEventListener('touchmove',(e)=>{
+        if(!isDragging||!e.touches[0])return;
+        const dx=e.touches[0].clientX-previousMousePosition.x;
+        const dy=e.touches[0].clientY-previousMousePosition.y;
+        targetRotationY += dx*0.008;
+        targetRotationX += dy*0.008;
+        targetRotationX=Math.max(-0.75,Math.min(0.75,targetRotationX));
+        previousMousePosition={x:e.touches[0].clientX,y:e.touches[0].clientY};
+      },{passive:true});
+
+      window.addEventListener('touchend',()=>{isDragging=false;});
+      window.addEventListener('resize',onWindowResize);
+    }
+
+    function onWindowResize() {
+      windowHalfX=window.innerWidth/2;
+      windowHalfY=window.innerHeight/2;
+      camera.aspect=window.innerWidth/window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth,window.innerHeight);
+    }
+
+    let clock=new THREE.Clock();
+    function animateThree(){
+      requestAnimationFrame(animateThree);
+      if(!isThreeSceneActive)return;
+
+      const elapsedTime=clock.getElapsedTime();
+
+      if(fx3Group){
+        if(!isDragging&&!prefersReducedMotion){
+          targetRotationY += 0.0028;
+        }
+        fx3Group.rotation.y += (targetRotationY-fx3Group.rotation.y)*0.07;
+        fx3Group.rotation.x += (targetRotationX-fx3Group.rotation.x)*0.07;
+
+        // Very subtle floating product-display movement
+        const targetY=-0.05+Math.sin(elapsedTime*0.75)*0.018;
+        fx3Group.position.y += (targetY-fx3Group.position.y)*0.035;
+      }
+
+      renderer.render(scene,camera);
+    }
+
+    initThreeCamera();
+    animateThree();
+
+    // CUSTOM FOLLOW CURSOR — smoothly trails the pointer (desktop only, matches existing markup)
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorCircle = document.getElementById('cursorCircle');
+    let cursorTargetX = window.innerWidth / 2, cursorTargetY = window.innerHeight / 2;
+    let cursorDotX = cursorTargetX, cursorDotY = cursorTargetY;
+    let cursorCircleX = cursorTargetX, cursorCircleY = cursorTargetY;
+
+    if (cursorDot && cursorCircle && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        cursorTargetX = e.clientX;
+        cursorTargetY = e.clientY;
+      });
+
+      window.addEventListener('mousedown', () => {
+        cursorCircle.style.transform = 'translate(-50%, -50%) scale(0.85)';
+      });
+      window.addEventListener('mouseup', () => {
+        cursorCircle.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+
+      function animateCursor() {
+        // Dot follows instantly, ring trails slightly for a soft, weighted feel
+        cursorDotX += (cursorTargetX - cursorDotX) * 0.9;
+        cursorDotY += (cursorTargetY - cursorDotY) * 0.9;
+        cursorCircleX += (cursorTargetX - cursorCircleX) * 0.15;
+        cursorCircleY += (cursorTargetY - cursorCircleY) * 0.15;
+
+        cursorDot.style.left = `${cursorDotX}px`;
+        cursorDot.style.top = `${cursorDotY}px`;
+        cursorCircle.style.left = `${cursorCircleX}px`;
+        cursorCircle.style.top = `${cursorCircleY}px`;
+
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+    }
+
+    // SITE PRELOADER — fade out once the page (fonts, 3D scene, media) has loaded
+    const sitePreloader = document.getElementById('sitePreloader');
+    function hidePreloader() {
+      if (sitePreloader) sitePreloader.classList.add('loaded');
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(hidePreloader, 400);
+    } else {
+      window.addEventListener('load', () => setTimeout(hidePreloader, 400));
+    }
+    // Safety net in case a slow-loading asset (e.g. the audio file) delays the load event
+    setTimeout(hidePreloader, 3000);
+
+    // LIVE REC TIMECODE — a small ticking clock counting the current session, camera-HUD style
+    const recTimecodeEl = document.getElementById('recTimecode');
+    if (recTimecodeEl && !prefersReducedMotion) {
+      const sessionStart = Date.now();
+      setInterval(() => {
+        const elapsed = Math.floor((Date.now() - sessionStart) / 1000);
+        const h = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+        const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+        const s = String(elapsed % 60).padStart(2, '0');
+        recTimecodeEl.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    // BGM AUTOPLAY & FADE IN / FADE OUT LOGIC
+    const bgmAudio = document.getElementById('bgmAudio');
+    let isSoundOn = true;
+
+    window.addEventListener('load', () => {
+      bgmAudio.volume = 0;
+      bgmAudio.play().then(() => {
+        let vol = 0;
+        const fadeIn = setInterval(() => {
+          vol += 0.04;
+          if (vol >= 0.65) {
+            vol = 0.65;
+            clearInterval(fadeIn);
+          }
+          bgmAudio.volume = vol;
+        }, 150);
+      }).catch(() => {
+        // Fallback if browser blocks autoplay before user interaction
+        isSoundOn = false;
+        updateSoundUI();
+      });
+    });
+
+    function toggleSound() {
+      isSoundOn = !isSoundOn;
+      if (isSoundOn) {
+        bgmAudio.volume = 0;
+        bgmAudio.play();
+        let vol = 0;
+        const fadeIn = setInterval(() => {
+          vol += 0.05;
+          if (vol >= 0.65) {
+            vol = 0.65;
+            clearInterval(fadeIn);
+          }
+          bgmAudio.volume = vol;
+        }, 100);
+        showToast("BGM Fade In: Playing");
+      } else {
+        let vol = bgmAudio.volume;
+        const fadeOut = setInterval(() => {
+          vol -= 0.05;
+          if (vol <= 0) {
+            vol = 0;
+            bgmAudio.pause();
+            clearInterval(fadeOut);
+          }
+          bgmAudio.volume = Math.max(0, vol);
+        }, 100);
+        showToast("BGM Fade Out: Muted");
+      }
+      updateSoundUI();
+    }
+
+    function updateSoundUI() {
+      const soundIcon = document.getElementById('soundIcon');
+      const soundText = document.getElementById('soundText');
+      if (isSoundOn) {
+        soundIcon.setAttribute('data-lucide', 'volume-2');
+        soundIcon.classList.add('animate-pulse');
+        soundText.textContent = "BGM: Playing";
+      } else {
+        soundIcon.setAttribute('data-lucide', 'volume-x');
+        soundIcon.classList.remove('animate-pulse');
+        soundText.textContent = "BGM: Muted";
+      }
+      lucide.createIcons();
+    }
+
+    let audioCtxForThump = null;
+    function playThumpTone(freq = 120) {
+      if (!isSoundOn) return;
+      try {
+        if (!audioCtxForThump) audioCtxForThump = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtxForThump.createOscillator();
+        const gain = audioCtxForThump.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtxForThump.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(35, audioCtxForThump.currentTime + 0.4);
+        gain.gain.setValueAtTime(0.18, audioCtxForThump.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtxForThump.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(audioCtxForThump.destination);
+        osc.start();
+        osc.stop(audioCtxForThump.currentTime + 0.42);
+      } catch(e) {}
+    }
+
+    const videoModal = document.getElementById('videoModal');
+    const videoModalCard = document.getElementById('videoModalCard');
+    const modalVideoTitle = document.getElementById('modalVideoTitle');
+    const modalVideoMeta = document.getElementById('modalVideoMeta');
+    const activeModalVideo = document.getElementById('activeModalVideo');
+
+    function openVideoModal(title, meta, videoSrc) {
+      modalVideoTitle.textContent = title;
+      modalVideoMeta.textContent = meta;
+      activeModalVideo.src = videoSrc;
+      activeModalVideo.load();
+      videoModal.classList.remove('opacity-0', 'pointer-events-none');
+      videoModalCard.classList.remove('scale-95');
+      videoModalCard.classList.add('scale-100');
+    }
+
+    function closeVideoModal() {
+      activeModalVideo.pause();
+      videoModal.classList.add('opacity-0', 'pointer-events-none');
+      videoModalCard.classList.remove('scale-100');
+      videoModalCard.classList.add('scale-95');
+    }
+
+    const infoModal = document.getElementById('infoModal');
+    const modalCard = document.getElementById('modalCard');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalBody = document.getElementById('modalBody');
+
+    const modalContentMap = {
+      'GearKit': {
+        title: 'Camera Bodies & Optics Arsenal',
+        meta: 'Shinjan Chatterjee · Technical Package',
+        body: `
+          <div class="space-y-3">
+            <div class="p-3 bg-black/30 rounded-xl border border-white/10">
+              <span class="text-xs font-mono font-bold text-orange-300">CAMERA BODIES</span>
+              <p class="text-xs text-stone-200 mt-1">Sony FX3 (Full-Frame Cinema), Sony Alpha 6100 (Compact Mirrorless), Canon EOS 200D (DSLR).</p>
+            </div>
+            <div class="p-3 bg-black/30 rounded-xl border border-white/10">
+              <span class="text-xs font-mono font-bold text-orange-300">LENSES & GLASS</span>
+              <p class="text-xs text-stone-200 mt-1">50mm f/1.8 Prime (Low-light bokeh & character portraiture) and 24-70mm f/2.8 Zoom (Versatile documentary & run-and-gun coverage).</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const data = modalContentMap[key] || { title: key, meta: 'Production Brief', body: 'Detailed briefing available upon inquiry.' };
+      modalTitle.textContent = data.title;
+      modalMeta.textContent = data.meta || 'Filmmaking Production Brief';
+      modalBody.innerHTML = data.body;
+      infoModal.classList.remove('opacity-0', 'pointer-events-none');
+      modalCard.classList.remove('scale-95');
+      modalCard.classList.add('scale-100');
+    }
+
+    function closeModal() {
+      infoModal.classList.add('opacity-0', 'pointer-events-none');
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toastBox = document.getElementById('toastBox');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toastBox.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toastBox.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.remove('opacity-100', 'translate-y-0');
+        toastBox.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }, 3200);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeVideoModal();
+        if (isMobileMenuOpen) toggleMobileMenu();
+      }
+    });
+  </script>
+</body>
+</html>
